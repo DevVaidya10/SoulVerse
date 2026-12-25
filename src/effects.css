@@ -1,0 +1,116 @@
+.sv-settings {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+  position: relative;
+  z-index: 30;
+  color: #e6c693;
+}
+.sv-settings button.sv-control {
+  color: inherit;
+  display: inline-grid;
+  place-items: center;
+  width: 40px;
+  height: 42px;
+  min-width: 0;
+  min-height: 0;
+  padding: 0;
+  border: none;
+  background: transparent;
+  border-radius: 50%;
+  box-shadow: none;
+}
+.sv-settings button.sv-control:hover {
+  background: #dbb47718;
+  color: #fff2c7;
+}
+#sv-options {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 10px);
+  padding: 12px 20px 20px;
+  border-radius: 14px;
+  width: min(300px, calc(100vw - 80px));
+  max-height: calc(100dvh - 98px);
+  overflow: auto;
+  border: 1px solid #d4af7766;
+  background: #190f27;
+  box-shadow: 0 18px 60px #050008b0;
+  color: #f5e9df;
+  font:
+    13px/1.5 Inter,
+    sans-serif;
+  text-transform: none;
+  text-align: left;
+  letter-spacing: normal;
+}
+#sv-options .sv-options-head,
+#sv-options label {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+}
+#sv-options strong {
+  font-size: 15px;
+  font-weight: 500;
+  color: #e6c693;
+}
+#sv-options .sv-options-head {
+  margin-right: -10px;
+}
+#sv-options .sv-audio-choices {
+  display: flex;
+  gap: 6px;
+  margin: 8px 0 18px;
+}
+#sv-options .sv-audio-choices button {
+  flex: 1;
+  padding: 6px;
+  font: inherit;
+  font-size: 12px;
+  min-height: 40px;
+  letter-spacing: normal;
+  border-radius: 7px;
+  border: 1px solid #d4af7777;
+  color: inherit;
+  background: transparent;
+}
+#sv-options .sv-audio-choices [aria-pressed="true"] {
+  background: #e6c693;
+  color: #190f27;
+}
+#sv-options label {
+  margin: 8px 0;
+  color: inherit;
+  font: inherit;
+  letter-spacing: normal;
+}
+#sv-options input,
+#sv-options select {
+  width: 100%;
+  padding: 0;
+  margin: 0;
+  accent-color: #e6c693;
+  cursor: pointer;
+  font: inherit;
+  color: inherit;
+  background: #190f27;
+  min-height: 34px;
+}
+#sv-options select {
+  margin-top: 6px;
+  padding: 8px;
+  border: 1px solid #d4af7777;
+  border-radius: 6px;
+}
+#sv-options small {
+  color: #d4c4dc;
+  display: block;
+  font-size: 12px;
+}
+html[data-paused="true"] *,
+html[data-paused="true"] *::before,
+html[data-paused="true"] *::after {
+  animation-play-state: paused !important;
+}

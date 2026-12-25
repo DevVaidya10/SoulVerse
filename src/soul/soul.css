@@ -1,0 +1,834 @@
+.soul {
+  --honey: #e8c78d;
+  --silk: #f5e9df;
+  --line: #d4af7752;
+  --poem: "Cormorant Garamond", Georgia, serif;
+  --book: "Playfair Display", Georgia, serif;
+  color: var(--silk);
+  overflow: clip;
+  overflow-wrap: anywhere;
+}
+.soul h1,
+.soul h2,
+.soul h3 {
+  line-height: 1.12;
+  text-wrap: balance;
+}
+.soul h1 {
+  font: 500 clamp(38px, 4.4vw, 68px)/1.09 var(--poem);
+  margin: 10px auto;
+}
+.soul h2 {
+  font: 500 clamp(31px, 3.4vw, 47px)/1.12 var(--poem);
+  margin: 20px auto;
+}
+.soul h3 {
+  font: 500 clamp(27px, 3vw, 40px)/1.2 var(--poem);
+  margin: 14px auto;
+}
+.soul small,
+.soul p {
+  color: #d3c4d8;
+  line-height: 1.7;
+}
+.soul small {
+  font-size: 13px;
+}
+.soul-entry.page {
+  display: grid;
+  gap: clamp(30px, 6vw, 88px);
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  min-height: 80svh;
+  margin: auto;
+  max-width: 1100px;
+  padding: 50px 24px;
+}
+.soul-intro {
+  text-align: center;
+}
+.soul-orb {
+  color: var(--honey);
+  position: relative;
+  width: min(310px, 80%);
+  aspect-ratio: 1;
+  margin: 0 auto 32px;
+  border-radius: 50%;
+  background: radial-gradient(#8357a78f, transparent 72%);
+}
+.soul-orb svg {
+  width: 100%;
+  height: 100%;
+  animation: soul-turn 110s linear infinite;
+}
+.soul-orb > div {
+  display: grid;
+  place-items: center;
+  position: absolute;
+  inset: 25%;
+  border-radius: 50%;
+  background:
+    radial-gradient(
+      ellipse at 30% 18%,
+      #fff9ef 1%,
+      #fffcecbb 3%,
+      transparent 15%
+    ),
+    radial-gradient(ellipse at 70% 78%, #f4ad99, transparent 20%),
+    radial-gradient(ellipse at 40% 75%, #ae75dc, transparent 40%),
+    radial-gradient(
+      ellipse at 50% 40%,
+      #160e36 18%,
+      #734694 52%,
+      #efaecd 64%,
+      #492663 70%
+    );
+  box-shadow:
+    0 0 45px #c678ee83,
+    inset 0 0 13px #ffedda;
+}
+.soul-orb > div span {
+  font-size: 50px;
+  animation: soul-pulse 4s ease-in-out infinite alternate;
+  text-shadow: 0 0 26px var(--honey);
+}
+.soul-form {
+  position: relative;
+  border: 1px solid var(--line);
+  outline: 1px solid #d4af7720;
+  outline-offset: 6px;
+  background: linear-gradient(130deg, #2e193fd9, #100b19e8);
+  padding: clamp(22px, 3vw, 44px);
+  text-align: left;
+}
+.soul-form:focus-within {
+  border-color: #e8c78da8;
+  transition: border-color 0.3s;
+}
+.soul-flex {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: var(--honey);
+  font-size: 13px;
+}
+.soul-progress {
+  height: 2px;
+  background: var(--line);
+  margin: 15px auto 30px;
+}
+.soul-progress i {
+  background: var(--honey);
+  height: 100%;
+  display: block;
+  transition: width 0.5s;
+}
+.soul-form label {
+  display: block;
+  font-size: 14px;
+  margin: 20px 0;
+}
+.soul-form input,
+.soul-form select {
+  display: block;
+  color-scheme: dark;
+  margin-top: 7px;
+  width: 100%;
+  min-width: 0;
+  font-size: 16px;
+  min-height: 48px;
+  padding: 12px;
+}
+.soul-form .primary {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  margin: 24px auto 10px;
+}
+.soul-flex button {
+  border: 0;
+  background: none;
+  padding: 10px 0;
+}
+.soul [role="alert"] {
+  color: #ff9aad;
+}
+.soul button.soul-choice {
+  display: flex;
+  justify-content: start;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  margin: 10px auto;
+  min-height: 50px;
+}
+.soul button[aria-pressed="true"] {
+  background: #d4af7725;
+  color: var(--honey);
+  border-color: var(--honey);
+}
+.soul-stage {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 32px 18px;
+  min-height: 84svh;
+}
+.soul-stage p {
+  margin: 0;
+  font-size: 15px;
+}
+.soul-ritual {
+  min-height: 100svh;
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  background: radial-gradient(ellipse, #33144f, #090611 72%);
+}
+.soul-ritual p {
+  animation: soul-rise 0.5s;
+  margin-bottom: 28px;
+}
+.soul-constellation {
+  position: relative;
+  width: min(380px, 50svh, 82vw);
+  aspect-ratio: 1;
+  margin: 0 auto 25px;
+  color: var(--honey);
+}
+.soul-constellation > svg {
+  position: absolute;
+  inset: 0;
+  stroke-dasharray: 1;
+  animation: soul-draw 3s;
+  opacity: 0.45;
+}
+.soul-constellation > span {
+  position: absolute;
+  font: 26px var(--poem);
+  animation: soul-fade 1.45s infinite;
+}
+.soul-constellation .soul-orb {
+  margin: 10%;
+  animation: soul-pulse 1.3s ease infinite alternate;
+}
+.soul-ritual .soul-orb svg {
+  animation-duration: 15s;
+}
+.soul-lineup {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: clamp(12px, 1.6vw, 25px);
+  width: min(740px, 79svh, 100%);
+  margin: 24px auto;
+}
+.soul-card {
+  aspect-ratio: 150/230;
+  perspective: 900px;
+  min-width: 0;
+}
+.soul button.soul-turn {
+  color: var(--honey);
+  display: block;
+  margin: 0;
+  padding: 0;
+  background: none;
+  border: none;
+  border-radius: 6px;
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition:
+    transform 0.72s cubic-bezier(0.22, 0.66, 0.22, 1),
+    box-shadow 0.3s;
+  touch-action: pan-y;
+  user-select: none;
+  container-type: inline-size;
+}
+.soul-turn:not(.up):hover {
+  transform: translateY(-6px) rotateX(3deg);
+}
+.soul button.soul-turn.up {
+  transform: rotateY(180deg);
+  cursor: default;
+  box-shadow: 0 0 24px #71408e66;
+}
+.soul-back,
+.soul-face {
+  position: absolute;
+  inset: 0;
+  display: block;
+  backface-visibility: hidden;
+  border-radius: 6px;
+}
+.soul-back small {
+  position: absolute;
+  bottom: 4%;
+  left: 0;
+  right: 0;
+  color: var(--honey);
+  font-size: 9cqw;
+}
+.soul-face {
+  transform: rotateY(180deg);
+  color: var(--aura, var(--honey));
+  background: radial-gradient(ellipse at 50% 34%, #4e2b61, #160e26 68%);
+  box-shadow: inset 0 0 1px 1px currentColor;
+}
+.soul-face > svg:first-child {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.soul-face > svg:nth-child(2) {
+  position: absolute;
+  top: 34.78%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  height: 19%;
+}
+.soul-face strong,
+.soul-face span,
+.soul-face small {
+  position: absolute;
+  top: 54%;
+  left: 3%;
+  right: 3%;
+  font: 600 16cqw/1.1 var(--poem);
+  color: var(--silk);
+}
+.soul-face > span {
+  top: 69%;
+  font-size: 14cqw;
+  color: inherit;
+}
+.soul-face > span span {
+  position: static;
+  font-size: inherit;
+  color: inherit;
+}
+.soul-face small {
+  top: 81%;
+  font:
+    10cqw "Cinzel",
+    serif;
+  color: inherit;
+}
+.soul-stage-3 .soul-lineup {
+  grid-template-columns: repeat(3, 1fr);
+  gap: clamp(8px, 3vw, 52px);
+  width: min(705px, 100%);
+  margin: 72px auto 54px;
+}
+.soul-stage-3 .soul-rank-0 {
+  top: -25px;
+  position: relative;
+}
+.soul-rank-0 {
+  --aura: #f4c575;
+}
+.soul-rank-1 {
+  --aura: #d2e6fb;
+}
+.soul-rank-2 {
+  --aura: #c99af3;
+}
+.soul-stage:not(.soul-stage-2) button.soul-turn.up {
+  box-shadow: 0 0 48px color-mix(in srgb, var(--aura) 32%, transparent);
+}
+.soul-stage-4,
+.soul-stage-5 {
+  background: radial-gradient(ellipse, #2b142d8a, #090611 78%);
+}
+.soul-stage-4 .soul-lineup,
+.soul-stage-5 .soul-lineup {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  align-items: center;
+  max-width: 1000px;
+  margin: 44px auto;
+}
+.soul-stage-4 .soul-card,
+.soul-stage-5 .soul-card {
+  width: min(210px, 50%, 28svh);
+}
+.soul-duet {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  inset: 0;
+  gap: min(255px, 30%);
+  font: clamp(26px, 3vw, 50px) var(--poem);
+  animation: soul-rise 1s;
+}
+.soul-duet span {
+  flex: 1;
+  z-index: 1;
+  text-shadow: 0 1px 5px black;
+}
+.soul-thread {
+  width: 100%;
+  height: 65px;
+  margin: auto;
+  filter: drop-shadow(0 0 5px #ea486c9c);
+}
+.soul-duet .soul-thread {
+  position: absolute;
+  top: 55%;
+  left: 10%;
+  width: 80%;
+}
+.soul-thread path {
+  stroke-dasharray: 1;
+  animation: soul-draw 2.5s both;
+}
+.soul-stage-5 h1 {
+  animation: soul-title 1.25s;
+  color: var(--honey);
+}
+.soul-stage-5 .soul-thread path {
+  animation: none;
+}
+.soul-stage-5 .soul-duet {
+  animation: none;
+}
+.soul-stage-4 button.soul-turn.up {
+  animation: soul-open 1.5s 1.4s;
+}
+.soul-dust {
+  position: absolute;
+  pointer-events: none;
+  z-index: 2;
+}
+.soul-dust i {
+  position: absolute;
+  background: #ffe5ad;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  box-shadow: 0 0 8px #ffd780;
+}
+.soul-controls {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+}
+.soul-story.page {
+  max-width: 800px;
+  text-align: center;
+  margin: auto;
+  padding: 20px 24px 80px;
+}
+.soul-story section {
+  padding: 62px 0;
+  border-top: 1px solid var(--line);
+}
+.soul-story section > p,
+.soul-profile p {
+  font: 23px/1.55 var(--poem);
+  margin: 18px auto;
+}
+.soul-story blockquote {
+  font: italic 23px/1.65 var(--book);
+  color: var(--honey);
+  margin: 28px auto;
+}
+.soul-profile {
+  margin: 32px auto;
+}
+.soul-picker {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+}
+.soul-picker button {
+  min-width: 0;
+  padding: 12px 3px;
+  display: block;
+  line-height: 1.6;
+  white-space: normal;
+}
+.soul-factor {
+  display: grid;
+  gap: 8px;
+  grid-template-columns: 1fr 1.55fr 0.8fr;
+  align-items: center;
+  font-size: 14px;
+  text-align: left;
+  padding: 13px 0;
+  border-top: 1px solid var(--line);
+}
+.soul-factor span:last-child {
+  text-align: right;
+  color: var(--honey);
+}
+.soul-window {
+  overflow: hidden;
+  background: linear-gradient(#231937, #c68283);
+  border-radius: 50% 50% 0 0;
+  border: 1px solid var(--line);
+  max-width: 520px;
+  margin: 30px auto;
+}
+.soul-story ol {
+  text-align: left;
+  margin: 40px auto 0;
+  max-width: 490px;
+}
+.soul-story li {
+  position: relative;
+  padding: 0 0 30px 28px;
+  line-height: 1.6;
+  list-style: none;
+}
+.soul-story li i {
+  position: absolute;
+  left: 0;
+  top: 9px;
+  width: 1px;
+  height: 100%;
+  background: #b83d65;
+  transform-origin: top;
+}
+.soul-story li:last-child i {
+  display: none;
+}
+.soul-story li:before {
+  content: "✦";
+  color: var(--honey);
+  position: absolute;
+  left: -7px;
+  top: 0;
+}
+.soul-story li strong {
+  font: 600 24px var(--poem);
+  display: block;
+  margin-bottom: 7px;
+  color: var(--honey);
+}
+.soul button.soul-envelope {
+  display: block;
+  width: min(330px, 100%);
+  margin: 48px auto 0;
+  padding: 0;
+  border: none;
+  background: none;
+  color: var(--honey);
+}
+.soul-paper {
+  isolation: isolate;
+  display: flex;
+  justify-content: center;
+  align-items: end;
+  position: relative;
+  aspect-ratio: 1.65;
+  width: 100%;
+  padding-bottom: 9%;
+  border: 1px solid var(--honey);
+  background: #42273c;
+  animation: soul-float 4s ease infinite alternate;
+}
+.soul-paper:before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  clip-path: polygon(0 0, 100% 0, 50% 64%);
+  background: linear-gradient(#6a344d, #a66576);
+  z-index: -1;
+}
+.soul-paper span,
+.soul-letter:before,
+.soul-letter:after {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  left: 50%;
+  top: 55%;
+  transform: translate(-50%, -50%);
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: #891639;
+  box-shadow:
+    0 2px 6px #17051d,
+    inset 0 2px 6px #ff869b;
+  border: 5px double #ab2542;
+  font-size: 28px;
+}
+.soul .soul-letter {
+  position: relative;
+  animation-delay: 0.45s;
+  animation-fill-mode: backwards;
+}
+.soul-letter:before,
+.soul-letter:after {
+  content: "✦";
+  color: var(--honey);
+  animation: soul-break 0.85s forwards;
+  clip-path: inset(0 50% 0 0);
+}
+.soul-letter:after {
+  clip-path: inset(0 0 0 50%);
+  --split: 80px;
+}
+@keyframes soul-break {
+  to {
+    opacity: 0;
+    translate: var(--split, -80px) 0;
+  }
+}
+.soul-letter {
+  text-align: left;
+  background: #f4e2c6;
+  color: #361a31;
+  font: italic clamp(18px, 2.4vw, 22px)/1.75 var(--book);
+  padding: 36px;
+  margin: 32px auto;
+  transform-origin: top;
+  outline: 1px solid #b28b68;
+  outline-offset: -10px;
+  animation: soul-unfold 1.6s;
+}
+@keyframes soul-unfold {
+  from {
+    transform: perspective(600px) rotateX(-85deg);
+    color: transparent;
+  }
+  50% {
+    color: transparent;
+  }
+}
+@keyframes soul-float {
+  to {
+    transform: translateY(-10px);
+  }
+}
+@keyframes soul-turn {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes soul-pulse {
+  to {
+    transform: scale(1.08);
+    opacity: 0.77;
+  }
+}
+@keyframes soul-draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+}
+@keyframes soul-rise {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+@keyframes soul-title {
+  from {
+    opacity: 0;
+    letter-spacing: 0.12em;
+  }
+}
+@keyframes soul-open {
+  50% {
+    transform: rotateY(360deg) scale(1.05);
+  }
+  to {
+    transform: rotateY(540deg);
+  }
+}
+@keyframes soul-fade {
+  0%,
+  100% {
+    opacity: 0;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+@media (max-width: 750px) {
+  .soul-entry.page {
+    display: flex;
+    flex-direction: column;
+    padding-top: 24px;
+  }
+  .soul-intro .soul-orb {
+    width: 118px;
+    margin-bottom: 12px;
+  }
+  .soul-intro .soul-orb span {
+    font-size: 24px;
+  }
+  .soul-intro p {
+    display: none;
+  }
+  .soul-form {
+    width: min(450px, 100%);
+  }
+  .soul-picker {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .soul-duet {
+    position: relative;
+    gap: 5%;
+    width: 100%;
+    margin-bottom: 45px;
+  }
+  .soul-stage-4 .soul-lineup,
+  .soul-stage-5 .soul-lineup {
+    flex-direction: column;
+    margin: 24px auto;
+  }
+  .soul-duet .soul-thread {
+    height: 40px;
+    top: 92%;
+  }
+  .soul-stage-3 .soul-lineup {
+    gap: 8px;
+  }
+  .soul-stage-3 {
+    padding: 28px 10px;
+  }
+}
+@media (max-width: 540px) {
+  .soul-stage-2 .soul-lineup {
+    width: min(310px, 100%);
+    grid-template-columns: repeat(6, 1fr);
+    gap: 8px;
+  }
+  .soul-stage-2 .soul-card {
+    grid-column: span 2;
+  }
+  .soul-stage-2 .soul-card:nth-child(7) {
+    grid-column: 2 / span 2;
+  }
+  .soul-stage-2 {
+    padding: 20px 16px;
+  }
+  .soul-stage-2 h1 {
+    font-size: 32px;
+  }
+  .soul-stage-2 .soul-controls button {
+    box-shadow: 0 4px 20px #090611;
+  }
+  .soul-stage-2 {
+    overflow: visible;
+  }
+  .soul-story .soul-factor {
+    font-size: 12px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .soul * {
+    animation: none !important;
+    transition: none !important;
+  }
+  .soul-letter:before,
+  .soul-letter:after {
+    display: none;
+  }
+}
+
+.soul-halo {
+  position: absolute;
+  pointer-events: none;
+  top: 50%;
+  left: 50%;
+  translate: -50% -50%;
+  width: min(400px, 85vw);
+  aspect-ratio: 1;
+  border: 1px solid #eec38247;
+  outline: 1px dashed #eec38273;
+  outline-offset: 10px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #e6b4603b, transparent 68%);
+  animation: halo-spin 85s linear infinite;
+}
+.soul-halo:before,
+.soul-halo:after {
+  position: absolute;
+  content: "✦";
+  color: #f7cf94;
+  font-size: 24px;
+  top: 50%;
+  left: 0;
+  translate: -50% -50%;
+}
+.soul-halo:after {
+  left: 100%;
+}
+.soul-stage-4 .soul-halo {
+  animation: halo-light 3.2s both;
+}
+@keyframes halo-light {
+  0% {
+    opacity: 0;
+    transform: scale(0.46) rotate(-90deg);
+  }
+  65% {
+    opacity: 1;
+    transform: scale(1.07) rotate(-15deg);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+@keyframes halo-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.soul-stage-5 h1 {
+  animation: soul-heading 0.8s both;
+}
+@keyframes soul-heading {
+  from {
+    letter-spacing: 0.08em;
+    opacity: 0.4;
+    transform: translateY(8px);
+  }
+}
+.soul-language {
+  margin-bottom: 18px;
+  display: inline-flex;
+  gap: 8px;
+}
+.soul-language button[aria-pressed="true"] {
+  color: #ffdb9d;
+  border-color: var(--gold);
+  background: #39243c;
+}
+@media (max-width: 650px) {
+  .soul-halo {
+    width: min(68vw, 255px);
+    top: 62%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .soul .soul-card {
+    perspective: none;
+  }
+  .soul button.soul-turn,
+  .soul button.soul-turn.up,
+  .soul .soul-face {
+    transform: none;
+    transform-style: flat;
+    animation: none;
+  }
+  .soul button.soul-turn:not(.up) .soul-face {
+    display: none;
+  }
+}
